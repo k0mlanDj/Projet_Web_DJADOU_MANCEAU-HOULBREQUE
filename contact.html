@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EFREI — Contact</title>
+  <link rel="icon" href="./assets/img/logo-efrei.png" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="./index.html" aria-label="Retour accueil">
+      <img src="./assets/img/logo-efrei.png" alt="Logo EFREI" class="brand__logo">
+      <div class="brand__text">
+        <span class="brand__title">SITE WEB EFREI</span>
+        <span class="brand__subtitle">Contact / À propos</span>
+      </div>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav" id="mainNav">
+      <a class="nav__link" href="./index.html">Accueil</a>
+      <a class="nav__link" href="./formations.html">Formations</a>
+      <a class="nav__link" href="./equipe.html">Équipe</a>
+      <a class="nav__link active" href="./contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="page-hero hero-contact">
+  <div class="page-hero__overlay">
+    <div class="container">
+      <h1>Contact & Informations</h1>
+      <p>Nous sommes à votre écoute.</p>
+    </div>
+  </div>
+  </section>
+
+<main class="section team-section">
+    <div class="container">
+      <div class="section__head">
+        <h1>Contact</h1>
+      </div>
+
+      <div class="grid grid--2">
+        <section class="card">
+          <h2>Écrire à l’équipe</h2>
+
+          <form id="contactForm" class="form" novalidate>
+            <div class="form__row">
+              <label for="name">Nom</label>
+              <input id="name" name="name" type="text" placeholder="Ton nom" minlength="2" required />
+              <small class="form__error" id="errName"></small>
+            </div>
+
+            <div class="form__row">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="ex: prenom.nom@mail.com" required />
+              <small class="form__error" id="errEmail"></small>
+            </div>
+
+            <div class="form__row">
+              <label for="topic">Sujet</label>
+              <select id="topic" name="topic" required>
+                <option value="">Choisir…</option>
+                <option>Inscription</option>
+                <option>Projet / Devoir</option>
+                <option>Permanences</option>
+                <option>Autre</option>
+              </select>
+              <small class="form__error" id="errTopic"></small>
+            </div>
+
+            <div class="form__row">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Explique ta demande…" minlength="10" required></textarea>
+              <small class="form__error" id="errMessage"></small>
+            </div>
+
+            <label class="checkbox">
+              <input type="checkbox" id="consent" required />
+              <span>J’accepte que mes informations soient utilisées uniquement pour me répondre.</span>
+            </label>
+            <small class="form__error" id="errConsent"></small>
+
+            <button class="btn btn--primary" type="submit">Envoyer</button>
+            <div class="toast" id="contactToast" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <aside class="card">
+<div class="card reveal">
+  <h2>À propos de l’EFREI</h2>
+
+  <img src="assets/img/efrei-campus.jpg" alt="Campus EFREI" class="about-img" />
+
+  <h3>Une école d’ingénieurs pionnière</h3>
+  <p class="muted">
+    Fondée en 1936, l’EFREI est une grande école d’ingénieurs spécialisée
+    dans le numérique et les technologies innovantes. Depuis près d’un siècle,
+    elle forme des experts capables de concevoir, sécuriser et transformer
+    les systèmes d’information.
+  </p>
+
+  <h3>Notre vision</h3>
+  <p class="muted">
+    L’EFREI ambitionne de former des ingénieurs responsables,
+    innovants et engagés dans les enjeux numériques de demain :
+    cybersécurité, intelligence artificielle, systèmes distribués,
+    cloud, data et transformation digitale.
+  </p>
+
+  <img src="assets/img/efrei-innovation.jpg" alt="Innovation numérique" class="about-img" />
+
+  <h3>Ce que nous faisons</h3>
+  <ul class="bullet">
+    <li>Formation d’ingénieurs en informatique et numérique</li>
+    <li>Recherche et innovation technologique</li>
+    <li>Partenariats entreprises & projets professionnels</li>
+    <li>Ouverture internationale et mobilité académique</li>
+  </ul>
+
+  <p class="muted">
+    Aujourd’hui, l’EFREI accompagne des milliers d’étudiants vers des
+    carrières d’excellence dans le secteur du numérique.
+  </p>
+</div>
+
+<h3>Dépôt GitHub</h3>
+<p>
+  Le code source du projet est disponible ici :
+  <a href="https://github.com/k0mlanDj/Projet_Web_DJADOU_MANCEAU-HOULBREQUE"
+     target="_blank" rel="noopener">
+     Projet_Web_DJADOU_MANCEAU-HOULBREQUE
+  </a>
+</p>
+
+
+          <div class="divider"></div>
+
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <p>© <span id="year"></span> — Projet Web EFREI</p>
+      <p class="muted small"><a href="./index.html">Retour accueil</a></p>
+    </div>
+  </footer>
+
+  <script src="./assets/js/main.js" defer></script>
+</body>
+</html>

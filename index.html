@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EFREI — Portail Étudiant</title>
+  <meta name="description" content="Site vitrine EFREI (projet web) : formations, équipe, agenda, contact." />
+  <link rel="icon" href="./assets/img/logo-efrei.png" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <a class="brand" href="./index.html" aria-label="Retour accueil">
+      <img src="./assets/img/logo-efrei.png" alt="Logo EFREI" class="brand__logo">
+      <div class="brand__text">
+        <span class="brand__title">SITE WEB EFREI</span>
+        <span class="brand__subtitle">Portail pédagogique</span>
+      </div>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav" id="mainNav">
+      <a class="nav__link active" href="./index.html">Accueil</a>
+      <a class="nav__link" href="./formations.html">Formations</a>
+      <a class="nav__link" href="./equipe.html">Équipe</a>
+      <a class="nav__link" href="./contact.html">Contact</a>
+    </nav>
+  </header>
+  <section class="page-hero hero-home">
+  <div class="page-hero__overlay">
+    <div class="container">
+      <h1>Bienvenue au Département Informatique</h1>
+      <p>Former les experts du numérique de demain.</p>
+    </div>
+  </div>
+  </section>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <h1>Le Futur du Monde se crée déjà ici et maintenant</h1>
+          <p class="lead">
+            Accès rapide aux formations, à l’équipe enseignante, et à un <strong>agenda dynamique</strong> de permanences.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="./formations.html">Voir les formations</a>
+            <a class="btn btn--ghost" href="#agenda">Ouvrir l’agenda</a>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <span class="stat__value" id="statModules">12</span>
+              <span class="stat__label">modules</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value" id="statIntervenants">8</span>
+              <span class="stat__label">intervenants</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value" id="statSlots">0</span>
+              <span class="stat__label">créneaux</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel -->
+        <div class="card carousel" aria-label="Carrousel visuel">
+          <div class="carousel__viewport" id="carouselViewport">
+            <img class="carousel__img is-active" src="./assets/img/carrousel/slide1.jpg" alt="Campus et vie étudiante">
+            <img class="carousel__img" src="./assets/img/carrousel/slide2.jpeg" alt="Cours et projets">
+            <img class="carousel__img" src="./assets/img/carrousel/slide3.jpeg" alt="Technologies et innovation">
+          </div>
+
+          <div class="carousel__controls">
+            <button class="icon-btn" id="prevSlide" aria-label="Image précédente">‹</button>
+            <div class="carousel__dots" id="carouselDots" aria-label="Indicateur carrousel"></div>
+            <button class="icon-btn" id="nextSlide" aria-label="Image suivante">›</button>
+          </div>
+
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Agenda -->
+    <section class="section" id="agenda">
+      <div class="container">
+        <div class="section__head">
+          <h2>Agenda des permanences</h2>
+        </div>
+
+        <div class="grid grid--2">
+          <div class="card">
+            <h3>Ajouter un créneau</h3>
+
+            <form id="agendaForm" class="form">
+              <div class="form__row">
+                <label for="slotDate">Date</label>
+                <input type="date" id="slotDate" name="slotDate" required>
+              </div>
+
+              <div class="form__row">
+                <label for="slotTime">Heure</label>
+                <input type="time" id="slotTime" name="slotTime" required>
+              </div>
+
+              <div class="form__row">
+                <label for="slotTeacher">Intervenant</label>
+                <input type="text" id="slotTeacher" name="slotTeacher" placeholder="Ex: M. Hamidi" minlength="2" required>
+              </div>
+
+              <div class="form__row">
+                <label for="slotRoom">Salle / Lien</label>
+                <input type="text" id="slotRoom" name="slotRoom" placeholder="Ex: B203 ou lien visio">
+              </div>
+
+              <div class="form__row">
+                <label for="slotType">Type</label>
+                <select id="slotType" name="slotType">
+                  <option value="Permanence">Permanence</option>
+                  <option value="Projet">Projet</option>
+                  <option value="Rattrapage">Rattrapage</option>
+                </select>
+              </div>
+
+              <button class="btn btn--primary" type="submit">Ajouter</button>
+              <p class="muted small" id="agendaHint">N'oubliez pas de remplir tous les champs pour vous assurer de l'efficacité.</p>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="row-between">
+              <h3>Créneaux</h3>
+              <button class="btn btn--danger btn--small" id="clearAgenda">Tout effacer</button>
+            </div>
+
+            <div class="filters">
+              <input type="search" id="agendaSearch" placeholder="Filtrer (intervenant, salle, type...)">
+              <select id="agendaSort" aria-label="Trier">
+                <option value="asc">Tri : plus proche</option>
+                <option value="desc">Tri : plus ancien</option>
+              </select>
+            </div>
+
+            <div id="agendaList" class="list"></div>
+
+            <div class="empty" id="agendaEmpty">
+              <p><strong>Aucun créneau</strong> pour le moment.</p>
+              <p class="muted small">Vous pouvez en ajouter un à gauche.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Espace -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__head">
+          <h2>Espace Enseignant / Étudiant</h2>
+        
+        </div>
+
+        <div class="tabs card">
+          <div class="tabs__nav" role="tablist" aria-label="Espace">
+            <button class="tabs__btn is-active" role="tab" aria-selected="true" aria-controls="tabEtudiant" id="btnEtudiant">Étudiant</button>
+            <button class="tabs__btn" role="tab" aria-selected="false" aria-controls="tabEnseignant" id="btnEnseignant">Enseignant</button>
+          </div>
+
+          <div class="tabs__panels">
+            <div class="tabs__panel is-active" role="tabpanel" id="tabEtudiant" aria-labelledby="btnEtudiant">
+              <h3>Accès étudiant</h3>
+              <ul class="checklist">
+                <li>Télécharger les supports</li>
+                <li>Voir l’agenda de permanences</li>
+                <li>Contacter l’équipe pédagogique</li>
+              </ul>
+              <a class="btn btn--ghost" href="./contact.html">Contacter</a>
+            </div>
+
+            <div class="tabs__panel" role="tabpanel" id="tabEnseignant" aria-labelledby="btnEnseignant">
+              <h3>Accès enseignant</h3>
+              <ul class="checklist">
+                <li>Publier un créneau de permanence</li>
+                <li>Partager des ressources</li>
+                <li>Suivre les demandes</li>
+              </ul>
+              <a class="btn btn--primary" href="#agenda">Créer un créneau</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+
+  <script src="./assets/js/main.js" defer></script>
+</body>
+</html>
